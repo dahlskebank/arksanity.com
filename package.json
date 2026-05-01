@@ -1,0 +1,23 @@
+{
+  "name": "arksanity-dev",
+  "version": "1.0.0",
+  "description": "Arksanity.com - ARK Survival Evolved Server Website",
+  "scripts": {
+    "build:css": "postcss src/css/style.css -o _site/css/style.css",
+    "watch:css": "postcss src/css/style.css -o _site/css/style.css --watch",
+    "build:11ty": "eleventy",
+    "watch:11ty": "eleventy --serve",
+    "start": "concurrently \"npm run watch:css\" \"npm run watch:11ty\"",
+    "build": "npm run build:css && npm run build:11ty"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "dotenv": "^16.6.1",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0",
+    "tailwindcss": "^3.4.3"
+  }
+}

@@ -1,0 +1,9 @@
+[
+	{ "label": "Home", "url": "/" },
+	{ "label": "About", "url": "/about/" },
+	{ "label": "News", "url": "/news/" },
+	{ "label": "Mods", "url": "/mods/" },
+	{ "label": "Rules", "url": "/rules/" },
+	{ "label": "Settings", "url": "/settings/" },
+	{ "label": "Custom Spawn", "url": "/custom-spawn/" }
+]

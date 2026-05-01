@@ -1,0 +1,77 @@
+# ══════════════════════════════════════════════════════════
+# ARKSANITY.COM — Apache Configuration
+# ══════════════════════════════════════════════════════════
+
+# ── Force HTTPS ──────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Force www → non-www (or vice versa — pick one) ──────
+RewriteCond %{HTTP_HOST} ^www\.arksanity\.com$ [NC]
+RewriteRule ^ https://arksanity.com%{REQUEST_URI} [L,R=301]
+
+# ── Clean URLs (strip index.html and .html) ────────────
+RewriteCond %{THE_REQUEST} \s/+(.*?)index\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# ── Allow direct preview of error pages (/403, /404) ───
+# Without this, the .html-strip rule above redirects /403.html → /403,
+# which has no matching file and falls through to ErrorDocument 404.
+RewriteRule ^403/?$ /403.html [L]
+RewriteRule ^404/?$ /404.html [L]
+
+# ── Custom error pages ──────────────────────────────────
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+
+# ── GZIP Compression ────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ── Browser Caching ─────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML — short cache (content changes on rebuild)
+  ExpiresByType text/html "access plus 1 hour"
+
+  # CSS & JS — moderate cache
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+
+  # Images — long cache
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # Fonts — long cache
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+
+  # Manifest
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# ── Security Headers ────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Prevent directory listing ───────────────────────────
+Options -Indexes

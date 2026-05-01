@@ -1,0 +1,108 @@
+---
+layout: base.njk
+pageTitle: "News"
+headerImage: "slider-arksanity-news.jpg"
+metaDescription: "Server announcements and updates from the Arksanity Discord — the voice of the island, archived for posterity."
+---
+
+<div class="ark-content">
+
+  <h2>See latest news on Discord!</h2>
+
+  <p>
+    Join the server for live updates:
+    <a href="https://discord.gg/ze8GaSR2ju" target="_blank" rel="nofollow noopener noreferrer">discord.gg/ze8GaSR2ju</a>
+    &nbsp;&middot;&nbsp;
+    <a href="http://discord.arksanity.com" target="_blank" rel="nofollow noopener noreferrer">discord.arksanity.com</a>
+  </p>
+
+</div>
+
+{# ── Discord-style message feed ── #}
+<div class="discord-feed">
+
+  {# ── Channel header ── #}
+  <div class="discord-channel-header">
+    <span class="discord-channel-hash">#</span>
+    <span class="discord-channel-name">news</span>
+    <span class="discord-channel-sep">—</span>
+    <span class="discord-channel-topic">Arksanity server announcements and updates.</span>
+  </div>
+
+  {% if discordNews.length %}
+
+    {%- for group in discordNews -%}
+
+      {# ── Date divider ── #}
+      <div class="discord-date-divider">
+        <span class="discord-date-divider__line"></span>
+        <span class="discord-date-divider__label">{{ group.dateLabel }}</span>
+        <span class="discord-date-divider__line"></span>
+      </div>
+
+      {%- for msg in group.messages -%}
+
+      <div class="discord-msg {% if msg.isContinuation %}discord-msg--continuation{% endif %}">
+
+        {% if msg.isContinuation %}
+          <div class="discord-msg__time-inline">{{ msg.time }}</div>
+        {% else %}
+          <div class="discord-msg__time-block">{{ msg.time }}</div>
+        {% endif %}
+
+        <div class="discord-msg__body">
+          {% if msg.content %}
+          <div class="discord-msg__content">{{ msg.content | safe }}</div>
+          {% endif %}
+
+          {% if msg.images.length %}
+          <div class="discord-msg__attachments">
+            {%- for imgUrl in msg.images -%}
+            <img src="{{ imgUrl }}" alt="" class="discord-msg__image" loading="lazy">
+            {%- endfor -%}
+          </div>
+          {% endif %}
+
+          {% if msg.embeds.length %}
+          {%- for embed in msg.embeds -%}
+          <div class="discord-embed">
+            <div class="discord-embed__bar" style="background:{{ embed.color }};"></div>
+            <div class="discord-embed__body">
+              {% if embed.provider %}<div class="discord-embed__provider">{{ embed.provider }}</div>{% endif %}
+              {% if embed.title %}
+                {% if embed.url %}
+                <a href="{{ embed.url }}" class="discord-embed__title" target="_blank" rel="noopener noreferrer">{{ embed.title }}</a>
+                {% else %}
+                <div class="discord-embed__title">{{ embed.title }}</div>
+                {% endif %}
+              {% endif %}
+              {% if embed.description %}<div class="discord-embed__description">{{ embed.description }}</div>{% endif %}
+              {% if embed.thumbnail %}<img src="{{ embed.thumbnail }}" alt="" class="discord-embed__image" loading="lazy">{% endif %}
+            </div>
+          </div>
+          {%- endfor -%}
+          {% endif %}
+
+          {% if msg.reactions.length %}
+          <div class="discord-msg__reactions">
+            {%- for r in msg.reactions -%}
+            <span class="discord-reaction">{{ r.emoji }} <span>{{ r.count }}</span></span>
+            {%- endfor -%}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {%- endfor -%}
+
+    {%- endfor -%}
+
+  {% else %}
+
+    <div class="ark-info ark-info--amber m-6">
+      <p class="!mb-0">Could not load messages from Discord. Check your bot token and channel ID in <code>.env</code>.</p>
+    </div>
+
+  {% endif %}
+
+</div>

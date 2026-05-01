@@ -1,0 +1,5 @@
+[
+  { "label": "GUS.ini", "url": "/settings/gus-ini/" },
+  { "label": "Game.ini", "url": "/settings/game-ini/" },
+  { "label": "Command Line", "url": "/settings/command-line/" }
+]

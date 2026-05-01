@@ -1,0 +1,46 @@
+---
+layout: base.njk
+pageTitle: "Mods"
+headerImage: "slider-arksanity-mods.jpg"
+lastUpdated: "26.07.23"
+metaDescription: "The mod collection that shaped Arksanity — every stack mod, structure tweak, and creature addition that made the server what it was."
+---
+
+<div class="ark-content">
+
+  <h2>Installed Mods</h2>
+
+  <p>
+    Steam Workshop Collection:
+    <a href="http://mods.arksanity.com" target="_blank" rel="nofollow noopener noreferrer">mods.arksanity.com</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2969428845" target="_blank" rel="noopener noreferrer">Subscribe to Collection</a>
+  </p>
+
+  {% if mods.length %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-6">
+    {%- for mod in mods -%}
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id={{ mod.publishedfileid }}"
+       target="_blank" rel="noopener noreferrer"
+       class="ark-card group flex flex-col">
+      {% if mod.preview_url %}
+      <div class="overflow-hidden mb-3" style="aspect-ratio: 1/1;">
+        <img
+          src="{{ mod.preview_url }}"
+          alt="{{ mod.title }}"
+          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        >
+      </div>
+      {% endif %}
+      <div class="ark-card__title text-sm leading-tight">{{ mod.title }}</div>
+    </a>
+    {%- endfor -%}
+  </div>
+  {% else %}
+  <div class="ark-info ark-info--amber mt-4">
+    <p class="!mb-0">Could not load mods from Steam API. Check the collection link above.</p>
+  </div>
+  {% endif %}
+
+</div>

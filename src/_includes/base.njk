@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if pageTitle %}{{ pageTitle }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ metaDescription | default(site.description) }}">
+  <meta name="author" content="Daniel Dahl">
+  <meta name="theme-color" content="#00d2fd">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  {# ── Favicon ── #}
+  <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+
+  {# ── Open Graph ── #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ metaDescription | default(site.description) }}">
+  <meta property="og:image" content="{{ site.url }}/assets/og-image.jpg">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+
+  {# ── Twitter / X Card ── #}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% if pageTitle %}{{ pageTitle }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}">
+  <meta name="twitter:description" content="{{ metaDescription | default(site.description) }}">
+  <meta name="twitter:image" content="{{ site.url }}/assets/og-image.jpg">
+
+  {# ── Fonts & CSS ── #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7KEGSH1ZR1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7KEGSH1ZR1');
+</script>
+
+</head>
+<body class="bg-ark-dark text-gray-200 font-ark min-h-screen flex flex-col">
+
+  {# ── Scan line overlay ── #}
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.015] ark-scanline-pattern"></div>
+  </div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    {# ── Level-Up Banner ── #}
+    <div class="ark-levelup-banner">
+      <div class="ark-levelup-text animate-glow-pulse">
+        WELCOME TO ARKSANITY — THE SERVER MAY BE <span class="ark-offline-blink">OFFLINE</span>, <br class="block lg:hidden">BUT THE LEGACY LIVES ON!
+      </div>
+    </div>
+
+    {# ── Header Image ── #}
+    <header class="relative w-full overflow-hidden">
+
+      {# ── Blurred ambient fill — same image, covers full width on wide screens ── #}
+      <div class="absolute inset-0 z-0" style="background-image: url('/assets/{{ headerImage | default('slider-arksanity-home.jpg') }}'); background-size: cover; background-position: center; filter: blur(14px) brightness(0.3) saturate(0.5); transform: scale(1.08);"></div>
+
+      {# ── Side vignette: fades blur into page bg at the edges ── #}
+      <div class="absolute inset-0 z-0 pointer-events-none ark-header-vignette"></div>
+
+      {# ── Sharp image, constrained to content width ── #}
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <img
+          src="/assets/{{ headerImage | default('slider-arksanity-home.jpg') }}"
+          alt="{{ pageTitle | default('Arksanity') }}"
+          class="w-full block"
+        >
+        {# ── Cyan colour wash ── #}
+        <div class="absolute inset-0 pointer-events-none ark-header-tint"></div>
+        {# ── Gradient overlay at bottom ── #}
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ark-dark to-transparent"></div>
+        {# ── Corner HUD decorations ── #}
+        <div class="absolute top-4 left-4 ark-corner ark-corner--tl"></div>
+        <div class="absolute top-4 right-4 ark-corner ark-corner--tr"></div>
+        {# ── Title overlay ── #}
+        {% if pageTitle %}
+        <div class="absolute bottom-6 left-0 right-0 text-center">
+          <h1 class="text-4xl md:text-5xl font-bold uppercase tracking-wider text-white ark-header-title">
+            {{ pageTitle }}
+          </h1>
+        </div>
+        {% endif %}
+      </div>
+
+    </header>
+
+    {# ── Main Navigation (Tab Bar) ── #}
+    <nav class="ark-nav-bar">
+      <div class="max-w-6xl mx-auto flex items-center">
+        {# Logo — held back until lg so the 7 tabs fit on one row at md #}
+        <a href="/" class="hidden lg:flex flex-shrink-0 mr-2 -my-2">
+          <img src="/assets/cropped-newsquare_4_v1.jpg" alt="Arksanity" class="h-12 w-12 rounded-[1.25rem]">
+        </a>
+        {# Tabs — hidden on mobile #}
+        <div class="hidden md:flex flex-wrap items-end gap-0">
+          {%- for item in navigation -%}
+            {% set isActive = (page.url == item.url) or (item.url != '/' and (page.url | startsWith(item.url))) %}
+            <a href="{{ item.url }}"
+               class="ark-tab {% if isActive %}ark-tab--active{% endif %}">
+              <span class="ark-tab__label">{{ item.label }}</span>
+              {% if isActive %}<span class="ark-tab__indicator"></span>{% endif %}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </nav>
+
+    {# ── Settings Sub-Navigation ── #}
+    {% if showSettingsNav %}
+    <div class="ark-subnav-bar hidden md:flex">
+      <div class="max-w-6xl mx-auto flex items-center gap-0">
+        <a href="/settings/"
+           class="ark-subtab {% if page.url == '/settings/' %}ark-subtab--active{% endif %}">
+          Overview
+        </a>
+        {%- for item in settingsNav -%}
+          <a href="{{ item.url }}"
+             class="ark-subtab {% if page.url == item.url %}ark-subtab--active{% endif %}">
+            {{ item.label }}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+    {% endif %}
+
+    {# ── Main Content ── #}
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 py-8">
+      <div class="ark-panel">
+        {# ── Panel corner decorations ── #}
+        <div class="ark-panel__corner ark-panel__corner--tl"></div>
+        <div class="ark-panel__corner ark-panel__corner--tr"></div>
+        <div class="ark-panel__corner ark-panel__corner--bl"></div>
+        <div class="ark-panel__corner ark-panel__corner--br"></div>
+
+        {# ── Panel HUD header line ── #}
+        <div class="ark-panel__header-line">
+          <span class="ark-panel__header-dot"></span>
+          <span class="ark-panel__header-rule"></span>
+          <span class="ark-panel__header-label">{{ pageTitle | default("ARKSANITY") | upper }}</span>
+          <span class="ark-panel__header-rule"></span>
+          {% if lastUpdated %}
+          <span class="ark-panel__header-label ark-panel__header-updated">Updated: {{ lastUpdated }}</span>
+          <span class="ark-panel__header-rule max-w-6"></span>
+          {% endif %}
+          <span class="ark-panel__header-dot"></span>
+        </div>
+
+        <div class="ark-panel__body">
+          {{ content | safe }}
+        </div>
+      </div>
+    </main>
+
+    {# ── Link Footer (Arksanity) ── #}
+    <footer class="w-full max-w-6xl mx-auto px-4 pb-4">
+      <div class="ark-panel ark-panel--footer">
+        <div class="ark-panel__corner ark-panel__corner--tl"></div>
+        <div class="ark-panel__corner ark-panel__corner--tr"></div>
+        <div class="ark-panel__corner ark-panel__corner--bl"></div>
+        <div class="ark-panel__corner ark-panel__corner--br"></div>
+
+        <div class="ark-panel__header-line">
+          <span class="ark-panel__header-dot"></span>
+          <span class="ark-panel__header-rule"></span>
+          <span class="ark-panel__header-label">EXTERNAL LINKS & LEGAL NOTICE</span>
+          <span class="ark-panel__header-rule"></span>
+          <span class="ark-panel__header-dot"></span>
+        </div>
+
+        <div class="p-4 mx-auto max-w-5xl">
+          <ul class="flex flex-col items-center md:flex-row md:flex-wrap md:justify-center gap-y-2 md:gap-x-6">
+            {%- for link in footerLinks -%}
+              <li>
+                <a href="{{ link.url }}" class="ark-link" target="_blank" rel="noopener noreferrer">
+                  {{ link.label }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        {# ── Legal strip ── #}
+        <div class="pb-6 px-4 text-center ark-legal text-s flex flex-col items-center md:flex-row md:flex-wrap md:justify-center gap-y-2 md:gap-x-6">
+          <a href="#" class="ark-link" data-legal-modal>Privacy Policy</a>
+          <span class="hidden md:inline">&nbsp;&middot;&nbsp;</span>
+          <a href="#" class="ark-link" data-legal-modal>Cookie Policy</a>
+          <span class="hidden md:inline">&nbsp;&middot;&nbsp;</span>
+          <a href="#" class="ark-link" data-legal-modal>Terms of Service</a>
+          <span class="hidden md:inline">&nbsp;&middot;&nbsp;</span>
+          <a href="#" class="ark-link" data-legal-modal>Legal Notice</a>
+        </div>
+
+      </div>
+
+      {# ── Personal footer ── #}
+      <div class="dfault-footer">
+        <div class="pb-2 pt-4 text-center text-s leading-6">
+          <a href="https://dfault.it/" target="_blank" rel="noopener noreferrer" title="D-FAULT PENDING" class="ark-link uppercase tracking-widest">D-FAULT PENDING</a><br>
+          &copy; 2015&ndash;{% year %} &middot; <a href="https://arksanity.com/" title="ARK Survival Evolved Server" class="ark-link">Arksanity.com</a> &middot; {{ site.version }}<br>
+          <a href="https://dahlskebank.com/" target="_blank" rel="noopener noreferrer" title="Dahlske Bank" class="ark-link">Powered by dB</a><br class="hidden">
+          <span class="inline">&thinsp;/&thinsp;</span>
+          <a href="https://danieldahl.com/" target="_blank" rel="noopener noreferrer" title="Daniel Dahl" class="ark-link">Fueled by dD</a><br class="block md:hidden">
+          <span class="hidden md:inline">&thinsp;/&thinsp;</span>
+          <a href="https://dxd.no/" target="_blank" rel="noopener noreferrer" title="deus ex Dahl" class="ark-link">Pinnacle of dxD</a>
+        </div>
+      </div>
+    </footer>
+
+    {# ── Legal modal ── #}
+    <div id="ark-legal-modal"
+         class="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-200 bg-black/85">
+      <div class="relative w-full max-w-6xl mx-0 sm:mx-4 aspect-video">
+        <iframe id="ark-legal-iframe"
+                src=""
+                allow="autoplay; fullscreen"
+                class="w-full h-full border-0 block">
+        </iframe>
+        <button id="ark-legal-close"
+                class="absolute -top-8 right-2 sm:right-0 text-xs uppercase tracking-widest transition-colors ark-legal-close"
+                aria-label="Close">
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  {# ══════════════════════════════════════════════
+     MOBILE MENU — hidden on md+
+     ══════════════════════════════════════════════ #}
+
+  {# ── Hexagon hamburger button (fixed, bottom-right) ── #}
+  <button id="ark-mobile-btn" class="ark-mobile-btn md:hidden" aria-label="Open navigation menu">
+    <span class="ark-hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  {# ── Backdrop ── #}
+  <div id="ark-mobile-backdrop"
+       class="fixed inset-0 z-40 bg-black/70 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+  </div>
+
+  {# ── Offcanvas panel ── #}
+  <div id="ark-mobile-menu"
+       class="fixed top-0 left-0 h-full w-72 z-50 -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto md:hidden ark-mobile-panel">
+
+    {# Panel header #}
+    <div class="flex items-center justify-between p-4 ark-mobile-panel__header">
+      <a href="/" class="flex items-center gap-2">
+        <img src="/assets/cropped-newsquare_4_v1.jpg" alt="Arksanity" class="h-8 w-8 rounded-lg">
+        <span class="font-bold uppercase tracking-widest text-sm ark-brand-text">Arksanity</span>
+      </a>
+      <button id="ark-mobile-close" class="p-1 transition-colors ark-mobile-close" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    {# Nav items #}
+    <nav class="p-3">
+      {%- for item in navigation -%}
+        {% set isActive = (page.url == item.url) or (item.url != '/' and (page.url | startsWith(item.url))) %}
+
+        {% if item.url == '/settings/' %}
+          {# Settings label (not a link, just a heading) #}
+          <a href="{{ item.url }}" class="ark-mobile-item {% if isActive %}ark-mobile-item--active{% endif %}">
+            {{ item.label }}
+          </a>
+          {# Settings children — always expanded #}
+          <div class="ml-3 mb-1 ark-mobile-subnav">
+            <a href="/settings/"
+               class="ark-mobile-subitem {% if page.url == '/settings/' %}ark-mobile-subitem--active{% endif %}">
+              Overview
+            </a>
+            {%- for sub in settingsNav -%}
+              <a href="{{ sub.url }}"
+                 class="ark-mobile-subitem {% if page.url == sub.url %}ark-mobile-subitem--active{% endif %}">
+                {{ sub.label }}
+              </a>
+            {%- endfor -%}
+          </div>
+        {% else %}
+          <a href="{{ item.url }}" class="ark-mobile-item {% if isActive %}ark-mobile-item--active{% endif %}">
+            {{ item.label }}
+          </a>
+        {% endif %}
+      {%- endfor -%}
+    </nav>
+
+    {# Panel corner decorations #}
+    <div class="ark-panel__corner ark-panel__corner--tr"></div>
+    <div class="ark-panel__corner ark-panel__corner--br"></div>
+  </div>
+
+  <script src="/js/arksanity.js" defer></script>
+
+</body>
+</html>

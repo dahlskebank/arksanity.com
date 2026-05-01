@@ -1,0 +1,1104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   ARKSANITY — ARK Survival Evolved Themed CSS
+   Inspired by the in-game inventory/crafting UI
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: #080e1a;
+		overflow-x: hidden;
+	}
+
+	body::before {
+		content: "";
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		width: 200vmax;
+		height: 200vmax;
+		transform: translate(-50%, -50%) rotate(30deg);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%2300d4ff' fill-opacity='0.04' stroke='%2300d4ff' stroke-opacity='0.12' stroke-width='0.5' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5z'/%3E%3Cpath fill='none' stroke='%2300d4ff' stroke-opacity='0.1' stroke-width='0.5' d='M0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
+		background-size: 56px 98px;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	/* Scrollbar styling to match theme */
+	::-webkit-scrollbar {
+		width: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: #0b1d2e;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #1a4a6b;
+		border-radius: 4px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #00d4ff;
+	}
+
+	::selection {
+		background: rgba(0, 212, 255, 0.3);
+		color: #fff;
+	}
+}
+
+@layer components {
+	/* ──────────────────────────────────────────────────────────
+     LEVEL-UP BANNER
+     The iconic green text from ARK: "LEVEL-UP IS AVAILABLE!"
+     ────────────────────────────────────────────────────────── */
+	.ark-levelup-banner {
+		@apply w-full py-2 text-center relative overflow-hidden;
+		background-color: #080e1a;
+		background-image: linear-gradient(180deg, rgba(40, 80, 0, 0.6) 0%, rgba(20, 40, 0, 0.3) 50%, transparent 100%);
+		border-bottom: 1px solid rgba(127, 255, 0, 0.2);
+	}
+
+	.ark-levelup-text {
+		@apply text-sm md:text-base font-bold uppercase tracking-[0.3em] font-ark;
+		color: #7fff00;
+	}
+
+	.ark-offline-blink {
+		color: #ff4040;
+		animation: offlinePulse 1.5s ease-in-out infinite;
+	}
+
+	@keyframes offlinePulse {
+		0%,
+		100% {
+			text-shadow: 0 0 8px rgba(255, 64, 64, 0.5);
+		}
+		50% {
+			text-shadow:
+				0 0 20px rgba(255, 64, 64, 0.9),
+				0 0 40px rgba(255, 64, 64, 0.4);
+		}
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     NAVIGATION BAR — ARK Tab System
+     Mimics the INVENTORY / CRAFTING tab design
+     ────────────────────────────────────────────────────────── */
+	.ark-nav-bar {
+		@apply w-full px-4 pt-1 pb-0 relative;
+		background: linear-gradient(180deg, rgba(11, 29, 46, 0.95) 0%, rgba(11, 29, 46, 0.85) 100%);
+		border-bottom: 1px solid #1a4a6b;
+		box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+	}
+
+	.ark-nav-bar::after {
+		content: "";
+		@apply absolute bottom-0 left-0 right-0;
+		height: 1px;
+		background: linear-gradient(90deg, transparent 0%, #00d4ff 20%, #00d4ff 80%, transparent 100%);
+		opacity: 0.4;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     TAB — Individual navigation tab
+     Angular sci-fi shape with glow effects
+     ────────────────────────────────────────────────────────── */
+	.ark-tab {
+		@apply relative px-3 lg:px-5 py-3 text-sm lg:text-base font-semibold uppercase tracking-wider
+           transition-all duration-200 cursor-pointer select-none;
+		color: #6b9ab8;
+		clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+		background: transparent;
+	}
+
+	.ark-tab:hover {
+		color: #00d4ff;
+		background: rgba(0, 212, 255, 0.05);
+	}
+
+	.ark-tab--active {
+		color: #00d4ff;
+		background: linear-gradient(180deg, rgba(0, 212, 255, 0.12) 0%, rgba(0, 212, 255, 0.04) 100%);
+	}
+
+	.ark-tab__label {
+		@apply relative z-10;
+	}
+
+	.ark-tab__indicator {
+		@apply absolute bottom-0 left-2 right-2;
+		height: 2px;
+		background: #00d4ff;
+		box-shadow:
+			0 0 8px rgba(0, 212, 255, 0.6),
+			0 0 20px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-tab--active .ark-tab__label {
+		text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     SUB-NAVIGATION BAR — Settings sub-tabs
+     ────────────────────────────────────────────────────────── */
+	.ark-subnav-bar {
+		@apply w-full px-4 py-0 relative;
+		background: rgba(11, 29, 46, 0.7);
+		border-bottom: 1px solid rgba(26, 74, 107, 0.5);
+	}
+
+	.ark-subtab {
+		@apply relative px-4 py-2 text-xs md:text-sm font-semibold uppercase tracking-wider
+           transition-all duration-200 cursor-pointer;
+		color: #4a7a94;
+	}
+
+	.ark-subtab:hover {
+		color: #00d4ff;
+	}
+
+	.ark-subtab--active {
+		color: #00d4ff;
+	}
+
+	.ark-subtab--active::after {
+		content: "";
+		@apply absolute bottom-0 left-3 right-3;
+		height: 1px;
+		background: #00d4ff;
+		box-shadow: 0 0 6px rgba(0, 212, 255, 0.5);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     ARK PANEL — Main content container
+     Semi-transparent dark teal with cyan borders
+     ────────────────────────────────────────────────────────── */
+	.ark-panel {
+		@apply relative;
+		background: linear-gradient(
+			135deg,
+			rgba(11, 29, 46, 0.85) 0%,
+			rgba(8, 20, 35, 0.9) 50%,
+			rgba(11, 29, 46, 0.85) 100%
+		);
+		border: 1px solid rgba(26, 74, 107, 0.6);
+		box-shadow:
+			0 0 15px rgba(0, 0, 0, 0.5),
+			inset 0 0 30px rgba(0, 212, 255, 0.02);
+		backdrop-filter: blur(2px);
+	}
+
+	.ark-panel--footer {
+		border-color: rgba(26, 74, 107, 0.4);
+	}
+
+	/* ── Panel corner decorations ── */
+	.ark-panel__corner {
+		@apply absolute w-4 h-4 z-10;
+	}
+
+	.ark-panel__corner--tl {
+		@apply top-0 left-0;
+		border-top: 2px solid #00d4ff;
+		border-left: 2px solid #00d4ff;
+		box-shadow: -2px -2px 6px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-panel__corner--tr {
+		@apply top-0 right-0;
+		border-top: 2px solid #00d4ff;
+		border-right: 2px solid #00d4ff;
+		box-shadow: 2px -2px 6px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-panel__corner--bl {
+		@apply bottom-0 left-0;
+		border-bottom: 2px solid #00d4ff;
+		border-left: 2px solid #00d4ff;
+		box-shadow: -2px 2px 6px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-panel__corner--br {
+		@apply bottom-0 right-0;
+		border-bottom: 2px solid #00d4ff;
+		border-right: 2px solid #00d4ff;
+		box-shadow: 2px 2px 6px rgba(0, 212, 255, 0.3);
+	}
+
+	/* ── Panel header line (HUD-style divider) ── */
+	.ark-panel__header-line {
+		@apply flex items-center gap-2 px-4 py-2;
+	}
+
+	.ark-panel__header-dot {
+		@apply w-1.5 h-1.5 rounded-full flex-shrink-0;
+		background: #00d4ff;
+		box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+	}
+
+	.ark-panel__header-rule {
+		@apply flex-grow;
+		height: 1px;
+		background: linear-gradient(90deg, #1a4a6b 0%, rgba(26, 74, 107, 0.2) 100%);
+	}
+
+	.ark-panel__header-rule:last-of-type {
+		background: linear-gradient(90deg, rgba(26, 74, 107, 0.2) 0%, #1a4a6b 100%);
+	}
+
+	.ark-panel__header-label {
+		@apply text-xs font-bold uppercase tracking-[0.25em] flex-shrink-0;
+		color: #0a8ab0;
+	}
+
+	.ark-panel__header-updated {
+		color: #1a4a6b;
+		letter-spacing: 0.15em;
+	}
+
+	.ark-panel__body {
+		@apply p-5 md:p-8;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     ARK HEADER CORNER DECORATIONS
+     HUD-style bracket corners on the header image
+     ────────────────────────────────────────────────────────── */
+	.ark-corner {
+		@apply w-8 h-8;
+	}
+
+	.ark-corner--tl {
+		border-top: 2px solid rgba(0, 212, 255, 0.5);
+		border-left: 2px solid rgba(0, 212, 255, 0.5);
+	}
+
+	.ark-corner--tr {
+		border-top: 2px solid rgba(0, 212, 255, 0.5);
+		border-right: 2px solid rgba(0, 212, 255, 0.5);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     LINKS
+     Cyan glow with underline on hover
+     ────────────────────────────────────────────────────────── */
+	.ark-link {
+		@apply relative transition-all duration-200;
+		color: #0a8ab0;
+	}
+
+	.ark-link:hover {
+		color: #00d4ff;
+		text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+	}
+
+	.ark-link::after {
+		content: "";
+		@apply absolute bottom-0 left-0 w-0 transition-all duration-300;
+		height: 1px;
+		background: #00d4ff;
+		box-shadow: 0 0 4px rgba(0, 212, 255, 0.4);
+	}
+
+	.ark-link:hover::after {
+		@apply w-full;
+	}
+
+	.ark-legal-link {
+		@apply transition-colors duration-200;
+		color: rgba(255, 255, 255, 0.25);
+		text-decoration: none;
+	}
+
+	.ark-legal-link:hover {
+		color: rgba(255, 255, 255, 0.5);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     CONTENT TYPOGRAPHY
+     Styles for page content within panels
+     ────────────────────────────────────────────────────────── */
+	.ark-content h2 {
+		@apply text-xl md:text-2xl font-bold uppercase tracking-wider mt-8 mb-4;
+		color: #00d4ff;
+		text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid rgba(26, 74, 107, 0.4);
+	}
+
+	.ark-content h2::before {
+		content: "// ";
+		color: #1a4a6b;
+	}
+
+	.ark-content h3 {
+		@apply text-lg font-bold uppercase tracking-wider mt-6 mb-3;
+		color: #0a8ab0;
+	}
+
+	.ark-content p {
+		@apply mb-4 leading-relaxed;
+		color: #9ab8cc;
+	}
+
+	.ark-content ul {
+		@apply mb-4 ml-4 space-y-1;
+		list-style: none;
+	}
+
+	.ark-content ul li {
+		@apply relative pl-4;
+		color: #9ab8cc;
+	}
+
+	.ark-content ul li::before {
+		content: ">";
+		@apply absolute left-0 font-mono;
+		color: #00d4ff;
+	}
+
+	.ark-content a {
+		@apply transition-all duration-200;
+		color: #00d4ff;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-content a:hover {
+		color: #fff;
+		border-bottom-color: #00d4ff;
+		text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+	}
+
+	.ark-content code,
+	.ark-content pre {
+		@apply font-mono;
+	}
+
+	.ark-content code {
+		@apply px-1.5 py-0.5 text-sm rounded;
+		background: rgba(0, 212, 255, 0.08);
+		border: 1px solid rgba(26, 74, 107, 0.3);
+		color: #00d4ff;
+	}
+
+	.ark-content pre {
+		@apply p-4 mb-4 rounded overflow-x-auto text-sm;
+		background: rgba(8, 14, 26, 0.8);
+		border: 1px solid rgba(26, 74, 107, 0.4);
+		color: #6b9ab8;
+	}
+
+	.ark-content pre code {
+		@apply bg-transparent border-0 p-0;
+		color: inherit;
+	}
+
+	.ark-content hr {
+		border: none;
+		border-bottom: 1px solid rgba(26, 74, 107, 0.4);
+		@apply my-4;
+	}
+
+	.ark-content blockquote {
+		@apply pl-4 my-4 italic;
+		border-left: 3px solid #1a4a6b;
+		color: #6b9ab8;
+	}
+
+	.ark-content table {
+		@apply w-full mb-4 text-sm;
+		border-collapse: collapse;
+	}
+
+	.ark-content table th {
+		@apply text-left p-2 uppercase tracking-wider text-xs font-bold;
+		color: #00d4ff;
+		background: rgba(0, 212, 255, 0.06);
+		border-bottom: 1px solid #1a4a6b;
+	}
+
+	.ark-content table td {
+		@apply p-2;
+		color: #9ab8cc;
+		border-bottom: 1px solid rgba(26, 74, 107, 0.2);
+	}
+
+	.ark-content table tr:hover td {
+		background: rgba(0, 212, 255, 0.03);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     STAT BAR — ARK-style stat/progress display
+     ────────────────────────────────────────────────────────── */
+	.ark-stat {
+		@apply flex items-center gap-3 py-1;
+	}
+
+	.ark-stat__label {
+		@apply w-32 text-xs uppercase tracking-wider font-semibold;
+		color: #6b9ab8;
+	}
+
+	.ark-stat__bar {
+		@apply flex-grow h-3 relative rounded-sm overflow-hidden;
+		background: rgba(0, 0, 0, 0.4);
+		border: 1px solid rgba(26, 74, 107, 0.4);
+	}
+
+	.ark-stat__fill {
+		@apply h-full rounded-sm transition-all duration-500;
+		background: linear-gradient(90deg, #0e7490 0%, #00d4ff 100%);
+		box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-stat__value {
+		@apply text-xs font-mono ml-2 w-16 text-right;
+		color: #00d4ff;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     HEXAGON DECORATIONS
+     Subtle geometric accents
+     ────────────────────────────────────────────────────────── */
+	.ark-hex {
+		@apply inline-block;
+		width: 24px;
+		height: 28px;
+		background: rgba(0, 212, 255, 0.1);
+		clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+	}
+
+	.ark-hex--active {
+		background: rgba(0, 212, 255, 0.3);
+		box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     INFO BOX — Styled notification/info block
+     ────────────────────────────────────────────────────────── */
+	.ark-info {
+		@apply relative p-4 mb-4 rounded;
+		background: rgba(0, 212, 255, 0.04);
+		border: 1px solid rgba(0, 212, 255, 0.15);
+		border-left: 3px solid #00d4ff;
+	}
+
+	.ark-info--green {
+		background: rgba(127, 255, 0, 0.04);
+		border-color: rgba(127, 255, 0, 0.15);
+		border-left-color: #7fff00;
+	}
+
+	.ark-info--amber {
+		background: rgba(240, 160, 48, 0.04);
+		border-color: rgba(240, 160, 48, 0.15);
+		border-left-color: #f0a030;
+	}
+
+	.ark-info--red {
+		background: rgba(255, 64, 64, 0.04);
+		border-color: rgba(255, 64, 64, 0.15);
+		border-left-color: #ff4040;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     GRID CARDS — For mod lists, news items, etc.
+     ────────────────────────────────────────────────────────── */
+	.ark-card {
+		@apply relative p-4 transition-all duration-200;
+		background: rgba(11, 29, 46, 0.6);
+		border: 1px solid rgba(26, 74, 107, 0.3);
+	}
+
+	.ark-card:hover {
+		border-color: rgba(0, 212, 255, 0.4);
+		box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+		background: rgba(11, 29, 46, 0.8);
+	}
+
+	.ark-card__title {
+		@apply text-base font-bold uppercase tracking-wider mb-2;
+		color: #00d4ff;
+	}
+
+	.ark-card__text {
+		@apply text-sm;
+		color: #6b9ab8;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     404 / 403 ERROR PAGES
+     ────────────────────────────────────────────────────────── */
+	.ark-error-code {
+		@apply text-8xl md:text-9xl font-bold uppercase;
+		color: transparent;
+		-webkit-text-stroke: 2px #00d4ff;
+		text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-error-message {
+		@apply text-xl md:text-2xl uppercase tracking-widest;
+		color: #ff4040;
+		text-shadow: 0 0 15px rgba(255, 64, 64, 0.4);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     DISCORD FEED — News page message list
+     ────────────────────────────────────────────────────────── */
+	.discord-feed {
+		@apply w-full max-w-6xl mx-auto px-4 pb-8;
+	}
+
+	.discord-channel-header {
+		@apply flex items-center gap-2 px-4 py-3 text-sm;
+		border-bottom: 1px solid rgba(26, 74, 107, 0.4);
+		background: rgba(8, 20, 35, 0.6);
+	}
+
+	.discord-channel-hash {
+		@apply font-bold text-lg;
+		color: #1a4a6b;
+	}
+
+	.discord-channel-name {
+		@apply font-bold uppercase tracking-wider text-sm;
+		color: #00d4ff;
+	}
+
+	.discord-channel-sep {
+		color: #1a4a6b;
+	}
+
+	.discord-channel-topic {
+		@apply text-xs;
+		color: #4a7a94;
+	}
+
+	/* Date divider */
+	.discord-date-divider {
+		@apply flex items-center gap-3 px-4 my-4;
+	}
+
+	.discord-date-divider__line {
+		@apply flex-grow;
+		height: 1px;
+		background: rgba(26, 74, 107, 0.3);
+	}
+
+	.discord-date-divider__label {
+		@apply text-xs font-semibold uppercase tracking-wider flex-shrink-0;
+		color: #1a4a6b;
+	}
+
+	/* Message row */
+	.discord-msg {
+		@apply flex px-4 py-0.5 transition-colors duration-100;
+		gap: 0.75rem;
+	}
+
+	.discord-msg:hover {
+		background: rgba(0, 212, 255, 0.02);
+	}
+
+	/* Time column — same width for both types so body always aligns */
+	.discord-msg__time-block {
+		@apply text-xs flex-shrink-0 text-right leading-5 pt-0.5;
+		width: 3rem;
+		color: #2a5a7a;
+	}
+
+	.discord-msg__time-inline {
+		@apply text-xs flex-shrink-0 text-right leading-5 pt-0.5 opacity-0 transition-opacity duration-100;
+		width: 3rem;
+		color: #2a5a7a;
+	}
+
+	.discord-msg:hover .discord-msg__time-inline {
+		opacity: 1;
+	}
+
+	.discord-msg__body {
+		@apply flex-grow min-w-0;
+	}
+
+	.discord-msg__content {
+		@apply text-sm leading-relaxed;
+		color: #9ab8cc;
+		word-break: break-word;
+	}
+
+	.discord-msg__content strong {
+		color: #c8d8e4;
+		font-weight: 600;
+	}
+
+	.discord-msg__content em {
+		font-style: italic;
+	}
+
+	.discord-msg__content u {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.discord-msg__content s {
+		text-decoration: line-through;
+		opacity: 0.6;
+	}
+
+	/* Inline code */
+	.discord-msg__content code {
+		font-family: "Share Tech Mono", monospace;
+		font-size: 0.82em;
+		padding: 0.1em 0.35em;
+		border-radius: 3px;
+		background: rgba(0, 0, 0, 0.35);
+		border: 1px solid rgba(26, 74, 107, 0.35);
+		color: #c8d8e4;
+	}
+
+	/* Code block */
+	.discord-msg__content pre {
+		@apply mt-2 rounded overflow-x-auto;
+		padding: 0.65rem 1rem;
+		background: rgba(0, 0, 0, 0.45);
+		border: 1px solid rgba(26, 74, 107, 0.35);
+	}
+
+	.discord-msg__content pre code {
+		background: none;
+		border: none;
+		padding: 0;
+		font-size: 0.8rem;
+		color: #9ab8cc;
+	}
+
+	/* Blockquote */
+	.discord-blockquote {
+		@apply my-1 py-0.5;
+		padding-left: 0.65rem;
+		border-left: 3px solid rgba(26, 74, 107, 0.7);
+		color: #6b9ab8;
+	}
+
+	/* Spoiler */
+	.discord-spoiler {
+		@apply rounded cursor-pointer transition-all duration-200;
+		background: rgba(0, 0, 0, 0.65);
+		color: transparent;
+		padding: 0 0.2em;
+	}
+
+	.discord-spoiler:hover {
+		color: #9ab8cc;
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	/* Custom emoji */
+	.discord-emoji {
+		display: inline-block;
+		width: 1.375rem;
+		height: 1.375rem;
+		vertical-align: middle;
+		object-fit: contain;
+		margin: 0 0.05em;
+	}
+
+	/* Attachments */
+	.discord-msg__attachments {
+		@apply mt-2;
+	}
+
+	.discord-msg__image {
+		@apply rounded block;
+		width: 100%;
+		max-width: 400px;
+		max-height: 300px;
+		object-fit: cover;
+	}
+
+	/* Link embed */
+	.discord-embed {
+		@apply flex mt-2 rounded overflow-hidden;
+		max-width: 440px;
+		background: rgba(8, 20, 35, 0.7);
+		border: 1px solid rgba(26, 74, 107, 0.4);
+	}
+
+	.discord-embed__bar {
+		width: 4px;
+		flex-shrink: 0;
+		background: #1a4a6b;
+	}
+
+	.discord-embed__body {
+		@apply p-3 flex flex-col gap-1;
+	}
+
+	.discord-embed__provider {
+		@apply text-xs uppercase tracking-wider;
+		color: #4a7a94;
+	}
+
+	.discord-embed__title {
+		@apply text-sm font-semibold;
+		color: #00d4ff;
+	}
+
+	.discord-embed__title:hover {
+		text-decoration: underline;
+	}
+
+	.discord-embed__description {
+		@apply text-xs leading-relaxed;
+		color: #6b9ab8;
+	}
+
+	.discord-embed__image {
+		@apply rounded mt-2;
+		max-width: 100%;
+		max-height: 200px;
+		object-fit: cover;
+	}
+
+	/* Reactions */
+	.discord-msg__reactions {
+		@apply flex flex-wrap gap-1 mt-1.5;
+	}
+
+	.discord-reaction {
+		@apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs cursor-pointer transition-colors duration-150;
+		background: rgba(26, 74, 107, 0.2);
+		border: 1px solid rgba(26, 74, 107, 0.3);
+		color: #6b9ab8;
+	}
+
+	.discord-reaction:hover {
+		background: rgba(0, 212, 255, 0.08);
+		border-color: rgba(0, 212, 255, 0.3);
+		color: #00d4ff;
+	}
+
+	.discord-reaction--mine {
+		background: rgba(0, 212, 255, 0.1);
+		border-color: rgba(0, 212, 255, 0.35);
+		color: #00d4ff;
+	}
+
+	/* Mentions */
+	.discord-mention {
+		@apply px-0.5 rounded cursor-pointer;
+		background: rgba(0, 212, 255, 0.1);
+		color: #00d4ff;
+	}
+
+	.discord-mention:hover {
+		background: rgba(0, 212, 255, 0.25);
+	}
+
+	/* Link inside messages */
+	.discord-link {
+		color: #00d4ff;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.discord-link:hover {
+		color: #fff;
+	}
+
+	/* Channel end */
+	.discord-channel-end {
+		@apply text-xs text-center py-6;
+		color: #1a4a6b;
+	}
+
+	.discord-channel-end strong {
+		color: #4a7a94;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     FOOTER
+     ────────────────────────────────────────────────────────── */
+	.dfault-footer {
+		color: #6b9ab8;
+		border-top: 1px solid rgba(26, 74, 107, 0.3);
+		margin-top: 0.5rem;
+	}
+
+	.ark-legal {
+		color: #6b9ab8;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     MOBILE MENU
+     ────────────────────────────────────────────────────────── */
+
+	/* Hexagon hamburger button */
+	.ark-mobile-btn {
+		position: fixed;
+		bottom: 1.5rem;
+		right: 1.5rem;
+		width: 58px;
+		height: 50px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		z-index: 50;
+		clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+		background: linear-gradient(135deg, #0b1d2e 0%, #080e1a 100%);
+		border: none;
+		outline: none;
+		transition: filter 0.2s;
+		filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.4));
+	}
+
+	.ark-mobile-btn:hover {
+		filter: drop-shadow(0 0 16px rgba(0, 212, 255, 0.7));
+	}
+
+	/* Hide hex button while a fullscreen overlay (mobile menu / legal modal) is open */
+	body.ark-overlay-open .ark-mobile-btn {
+		display: none;
+	}
+
+	/* The clip-path cuts the border, so we fake it with an outline hex behind */
+	.ark-mobile-btn::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+		background: linear-gradient(135deg, #00d4ff, #0e7490);
+		z-index: -1;
+		transform: scale(1.06);
+	}
+
+	/* Hamburger lines */
+	.ark-hamburger {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		align-items: center;
+	}
+
+	.ark-hamburger span {
+		display: block;
+		width: 20px;
+		height: 2px;
+		background: #00d4ff;
+		box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+		border-radius: 1px;
+	}
+
+	/* Offcanvas nav items */
+	.ark-mobile-item {
+		@apply block px-3 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors duration-200 mb-0.5;
+		color: #6b9ab8;
+	}
+
+	.ark-mobile-item:hover {
+		color: #00d4ff;
+	}
+
+	.ark-mobile-item--active {
+		color: #00d4ff;
+		border-left: 2px solid #00d4ff;
+		padding-left: calc(0.75rem - 2px);
+		text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-mobile-subitem {
+		@apply block px-3 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors duration-200;
+		color: #4a7a94;
+	}
+
+	.ark-mobile-subitem:hover {
+		color: #00d4ff;
+	}
+
+	.ark-mobile-subitem--active {
+		color: #00d4ff;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     HEADER OVERLAYS
+     Static backgrounds extracted from base.njk inline styles
+     ────────────────────────────────────────────────────────── */
+	.ark-scanline-pattern {
+		background: repeating-linear-gradient(
+			0deg,
+			transparent,
+			transparent 2px,
+			rgba(0, 212, 255, 0.1) 2px,
+			rgba(0, 212, 255, 0.1) 4px
+		);
+	}
+
+	.ark-header-vignette {
+		background: linear-gradient(90deg, #080e1a 0%, transparent 12%, transparent 88%, #080e1a 100%);
+	}
+
+	.ark-header-tint {
+		background: rgba(0, 212, 255, 0.08);
+		mix-blend-mode: color;
+	}
+
+	.ark-header-title {
+		text-shadow:
+			0 0 30px rgba(0, 212, 255, 0.5),
+			0 2px 10px rgba(0, 0, 0, 0.8);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     LEGAL MODAL
+     ────────────────────────────────────────────────────────── */
+	.ark-legal-close {
+		color: rgba(255, 255, 255, 0.4);
+	}
+
+	.ark-legal-close:hover {
+		color: #00d4ff;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     MOBILE MENU PANEL
+     ────────────────────────────────────────────────────────── */
+	.ark-mobile-panel {
+		background: linear-gradient(135deg, rgba(8, 20, 35, 0.99) 0%, rgba(11, 29, 46, 0.98) 100%);
+		border-right: 1px solid rgba(26, 74, 107, 0.5);
+	}
+
+	.ark-mobile-panel__header {
+		border-bottom: 1px solid rgba(26, 74, 107, 0.4);
+	}
+
+	.ark-brand-text {
+		color: #00d4ff;
+		text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+	}
+
+	.ark-mobile-close {
+		color: #1a4a6b;
+	}
+
+	.ark-mobile-close:hover {
+		color: #00d4ff;
+	}
+
+	.ark-mobile-subnav {
+		border-left: 1px solid rgba(26, 74, 107, 0.4);
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     TI SPAWN MAP — Leaflet interactive map
+     ────────────────────────────────────────────────────────── */
+	.ark-spawn-container {
+		@apply relative;
+		margin: -1.25rem -1.25rem 0;
+	}
+
+	@media (min-width: 768px) {
+		.ark-spawn-container {
+			margin: -2rem -2rem 0;
+		}
+	}
+
+	.ark-spawn-map {
+		width: 100%;
+		height: 65vh;
+		background: #080e1a;
+		z-index: 0;
+	}
+
+	.ark-spawn-map.leaflet-container {
+		background: #080e1a;
+	}
+
+	/* ── Leaflet popup overrides (replaces Bootstrap text utilities) ── */
+	.leaflet-popup-content {
+		font-family: "Rajdhani", sans-serif;
+		font-size: 13px;
+		text-align: center;
+		margin: 5px 5px;
+		font-weight: 700;
+	}
+
+	.leaflet-popup-close-button {
+		display: none;
+	}
+
+	.leaflet-popup-content .text-primary {
+		color: #00d4ff;
+	}
+
+	.leaflet-popup-content .text-success {
+		color: #7fff00;
+	}
+
+	.leaflet-popup-content .text-info {
+		color: #45a5db;
+	}
+
+	.leaflet-popup-content .text-muted {
+		color: #6b9ab8;
+	}
+
+	.leaflet-popup-content .text-warning {
+		color: #f0a030;
+	}
+
+	.leaflet-popup-content .small {
+		font-size: 11px;
+		font-weight: 400;
+	}
+
+	/* Spawn type badges */
+	.dbadge {
+		@apply inline-block px-1.5 py-0.5 text-xs font-bold rounded mb-1;
+		color: #fff;
+	}
+
+	.color-va { background: #45a5db; }
+	.color-rr { background: #f69730; }
+	.color-ab { background: #d252b9; }
+	.color-aw { background: #5b396b; }
+	.color-av { background: #72b026; }
+	.color-se { background: #d53e2a; }
+
+	.dbinfohelp {
+		font-style: italic;
+		font-weight: 400;
+		font-size: 12px;
+	}
+
+	.dbinfohelp div {
+		margin-bottom: 4px;
+	}
+
+	/* Hide Leaflet attribution on the spawn map */
+	.ark-spawn-map .leaflet-control-attribution {
+		display: none;
+	}
+
+	/* ──────────────────────────────────────────────────────────
+     RESPONSIVE
+     ────────────────────────────────────────────────────────── */
+	@media (max-width: 640px) {
+		.ark-tab {
+			@apply px-3 py-2 text-xs;
+			clip-path: none;
+		}
+
+		.ark-levelup-text {
+			@apply text-xs tracking-[0.15em];
+		}
+	}
+}

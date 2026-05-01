@@ -1,0 +1,267 @@
+---
+layout: base.njk
+pageTitle: "Settings"
+headerImage: "slider-arksanity-settings.jpg"
+showSettingsNav: true
+lastUpdated: "24.09.21"
+metaDescription: "Every knob, dial, and config line that tuned Arksanity — server settings preserved down to the last decimal."
+---
+
+<div class="ark-content">
+
+  <h2>Server Settings Overview</h2>
+
+  <p>The Arksanity server configuration was split across multiple files. Select a sub-section below to view the details.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+
+    <a href="/settings/gus-ini/" class="ark-card group">
+      <div class="ark-card__title group-hover:text-white">GUS.ini</div>
+      <div class="ark-card__text">GameUserSettings.ini — core gameplay rates and server settings.</div>
+    </a>
+
+    <a href="/settings/game-ini/" class="ark-card group">
+      <div class="ark-card__title group-hover:text-white">Game.ini</div>
+      <div class="ark-card__text">Game.ini — advanced gameplay overrides and custom configurations.</div>
+    </a>
+
+    <a href="/settings/command-line/" class="ark-card group">
+      <div class="ark-card__title group-hover:text-white">Command Line</div>
+      <div class="ark-card__text">Server launch parameters and command line arguments.</div>
+    </a>
+
+  </div>
+
+<div class="mt-8">
+	<ul>
+		<li>Difficulty: 5</li>
+		<li>Player Max Level Vanilla</li>
+		<li>Dino Max Level Vanilla</li>
+		<li>10x Harvest</li>
+		<li>10x Taming</li>
+		<li>10x XP</li>
+		<li>10x Hatching</li>
+		<li>10x Maturation</li>
+		<li>2x Loot Quality</li>
+		<li>Increased Player/Dino Stats</li>
+		<li>Player Map Location Enabled</li>
+		<li>Structure Decay Enabled</li>
+		<li>Admin Logging Enabled</li>
+		<li>Third Person Enabled</li>
+		<li>Crosshair Enabled</li>
+		<li>Gamma Enabled</li>
+		<li>All Engrams</li>
+		<li>100 Minutes Daytime</li>
+		<li>20 Minutes Nighttime</li>
+		<li>50% HP/DMG on Bosses</li>
+		<li>3x Element Drop from Bosses</li>
+		<li>Tekgrams Auto-Unlock at lvl 100</li>
+		<li><del>4x Turret vs Dino DMG <em>(weekday only)</em></del></li>
+		<li><del>10x Structure Resistance <em>(weekday only)</em></del></li>
+	</ul>
+	<h3>Server Information</h3>
+	<ul>
+		<li>16 Player Slots</li>
+		<li><del>Auto-Update Every Two Hours</del></li>
+		<li><del>Nightly Offsite Server Backup</del></li>
+		<li>Dedicated Windows Server
+			<ul>
+				<li>3.5ghz CPU</li>
+				<li>16gb RAM</li>
+				<li>512gb SSD</li>
+			</ul>
+		</li>
+		<li>Hosted in Norway</li>
+		<li>No wipes…<br>
+			<em>(We’ve wiped 1 time in 1 year so far)<br>
+				(We’re retconning the wipe!)</em>
+		</li>
+	</ul>
+	<h3>Config Explained</h3>
+	<ul>
+		<li>Current vanilla player level is 100 + ascension.</li>
+		<li>Current vanilla wild dino level is 150.
+			<ul>
+				<li>A perfect tame will add 74 levels, making it level 224 after taming.</li>
+				<li>Dinos can now level 71 times after taming.</li>
+				<li>A perfect tame with max levels will be 295 <em>(this does not include breeding)</em>.</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>One in-game day is two real life hours.
+			<ul>
+				<li>Daytime is 100 min long.</li>
+				<li>Nighttime is 20 min short.</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Player water drain is halved.</li>
+		<li>Player food drain is halved. Cause who eats 30 steaks an hour?</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Resources somewhat respawn slower, so when you first clear an area, it stays empty for a while. Good for when you get lost in the jungle…</li>
+		<li><del>Resources respawn closer to foundation.</del>
+			<ul>
+				<li><del>So you can build that hidden base in the swamp!</del></li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Increased Player Stats:
+			<ul>
+				<li>Oxygen up 50 per point.</li>
+				<li>Food up 50 per point.</li>
+				<li>Water up 50 per point.</li>
+				<li>Weight up 50 kg per point.</li>
+				<li>Fortitude is up 5 per point.</li>
+				<li>Speed is up 2% per point.</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Increased Dino Stats:
+			<ul>
+				<li>Weight up 5x per point <em>(percentage-based)</em>.</li>
+				<li>Speed up 2.5% per point.</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>You can learn all engrams, but you will not receive additional engram points until you reach level 100.
+			<ul>
+				<li>Scorched Earth, Aberration, Extinction and Genesis engrams are auto-unlocked at survivor lvl 78.</li>
+				<li>Tekgrams are automatically unlocked when you reach survivor lvl 100. This way you need not battle the bosses endlessly to unlock tekgrams, you can simply farm the easiest boss for elements.</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>You can respawn immediately after getting killed in a PvP battle <em>(disabled during weekends).</em></li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>EnableExtraStructurePreventionVolumes is enabled <em>(disables building in specific resource-rich areas)</em>. This prevents building on mountains (like the volcano). This is only enabled on The Island, not Scorched Earth, Ragnarok or Aberration.</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>Automatically checks for an update every 2 hours.</del>
+			<ul>
+				<li><del>Only starts update process if there is an update available.</del></li>
+				<li><del>Also updates mods automatically.</del></li>
+				<li><del>15 min warning given before update starts.</del></li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>Each night (05:00 CET) the server is stopped and all ARK-files are uploaded to Google Drive in case of emergency.</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li>World map / game is saved every 30 minutes.</li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>To avoid harvesting-lag on bronto and stego, HarvestAmountMultiplier is set back to it’s vanilla setting 1x. Instead, individual items have 10x harvesting, while most berries have 1x. This should prevent some lag.</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Structure Decay is enabled. This means that if you do not log in to the server and visit your bases, they will eventually decay and disappear automatically <em>(vanilla decay timer in brackets)</em>…
+			<ul>
+				<li>8 days for thatch <del>[4]</del></li>
+				<li>16 days for wood <del>[8]</del></li>
+				<li>24 days for stone <del>[12]</del></li>
+				<li>32 days for metal <del>[16]</del></li>
+				<li>70 days for tek&nbsp;<del>[35]</del></li>
+				<li><em>Structures such as boxes, smithy, etc, are considered metal when decaying.</em></li>
+				<li><del><em>Lone unsnapped foundations/pillars decay at 5x speed.</em></del></li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Bosses have their HP and DMG reduced by 50%, to make it possible for solo players to also get TEK tier.</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>You receive 3x elements for defeating each boss.
+			<ul>
+				<li>Broodmother
+					<ul>
+						<li>Easy = 30x <del>[10]</del></li>
+						<li>Medium = 84x <del>[28]</del></li>
+						<li>Hard = 222x <del>[74]</del></li>
+					</ul>
+				</li>
+				<li>Megapithecus
+					<ul>
+						<li>Easy = 60x <del>[20]</del></li>
+						<li>Medium = 165x <del>[55]</del></li>
+						<li>Hard = 330x <del>[110]</del></li>
+					</ul>
+				</li>
+				<li>Dragon
+					<ul>
+						<li>Easy = 120x <del>[40]</del></li>
+						<li>Medium = 330x <del>[110]</del></li>
+						<li>Hard = 660x <del>[220]</del></li>
+					</ul>
+				</li>
+				<li>Manticore
+					<ul>
+						<li>Easy = 75x <del>[25]</del></li>
+						<li>Medium = 270x <del>[90]</del></li>
+						<li>Hard = 570x <del>[190]</del></li>
+					</ul>
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>ForceAllowCaveFlyers is enabled, allowing flyers to fly inside caves.</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Loot quality in beacon supply drops and when fishing is 2x. Yields more valuable loot and more often ascendant blueprints! This should also apply to deep sea/sand/cave loot crates.</li>
+	</ul>
+	<hr>
+	<ul>
+		<li>To make soloplay easier, you can use mindwipes as often was you want!</li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>Structure collision is disabled so that structures can clip into the terrain, or into other structures. Makes it easier to make a nice looking base!</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>Cost of crafting wooden rafts is highly increased to avoid players abusing the XP gained from crafting and dumping rafts.</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li>That fucking insane fog is disabled via server setting! <del>Hopefully it works on every maps…</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li>Silencer hides the name of the player who has killed you from the kill message and tribe log. No idea why I enabled this…</li>
+	</ul>
+	<hr>
+	<ul>
+		<li><del>Supply crates (beacon) drop at random places.</del></li>
+	</ul>
+	<hr>
+	<ul>
+		<li>All mod-engrams (modgrams?) except Builder’s Helmet is located at survivor level 78. Simply for sorting reasons!</li>
+	</ul>
+</div>
+
+
+</div>

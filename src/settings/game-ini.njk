@@ -1,0 +1,584 @@
+---
+layout: base.njk
+pageTitle: "Game.ini"
+headerImage: "slider-arksanity-game.jpg"
+showSettingsNav: true
+permalink: /settings/game-ini/
+lastUpdated: "24.09.21"
+metaDescription: "Game.ini — creature spawns, engram overrides, and the deep configuration that made Arksanity unlike any other island."
+---
+
+<div class="ark-content">
+
+  <h2>Game.ini</h2>
+
+<p>Content of Game.ini config with comments.</p>
+
+<pre>[/script/shootergame.shootergamemode]
+
+// DinoStats
+PerLevelStatsMultiplier_DinoTamed[7]=5
+PerLevelStatsMultiplier_DinoTamed[9]=2.5
+
+// PlayerStats
+PerLevelStatsMultiplier_Player[3]=2.5
+PerLevelStatsMultiplier_Player[4]=5
+PerLevelStatsMultiplier_Player[5]=5
+PerLevelStatsMultiplier_Player[7]=5
+PerLevelStatsMultiplier_Player[9]=1.333333333333333
+PerLevelStatsMultiplier_Player[10]=2.5
+
+// GeneralMultiplier
+ResourceNoReplenishRadiusStructures=1.5
+ResourceNoReplenishRadiusPlayers=1.5
+CropGrowthSpeedMultiplier=2.0
+CropDecaySpeedMultiplier=0.5
+PoopIntervalMultiplier=5.0
+GlobalSpoilingTimeMultiplier=1
+GlobalItemDecompositionTimeMultiplier=1
+GlobalCorpseDecompositionTimeMultiplier=4
+SupplyCrateLootQualityMultiplier=2.0
+FishingLootQualityMultiplier=2.0
+
+// GameplayConfig
+LayEggIntervalMultiplier=5.0
+MatingIntervalMultiplier=0.4
+EggHatchSpeedMultiplier=10.0
+BabyMatureSpeedMultiplier=10.0
+BabyCuddleIntervalMultiplier=0.2
+BabyCuddleGracePeriodMultiplier=2.0
+BabyFoodConsumptionSpeedMultiplier=1.0
+BabyCuddleLoseImprintQualitySpeedMultiplier=0.5
+PvPZoneStructureDamageMultiplier=6.0
+HairGrowthSpeedMultiplier=1.0
+bAllowFlyerSpeedLeveling=True
+bAllowPlatformSaddleMultiFloors=True
+
+// ServerConfig
+bFlyerPlatformAllowUnalignedDinoBasing=True
+bDisableStructurePlacementCollision=False
+bPassiveDefensesDamageRiderlessDinos=True
+bAllowUnlimitedRespecs=True
+bUseCorpseLocator=True
+bAutoUnlockAllEngrams=False
+StructureDamageRepairCooldown=600
+FastDecayInterval=604800
+MaxTribeLogs=1000
+
+// PvPRespawn (WeekendOnly)
+bIncreasePvPRespawnInterval=True
+IncreasePvPRespawnIntervalCheckPeriod=300
+IncreasePvPRespawnIntervalMultiplier=2
+IncreasePvPRespawnIntervalBaseAmount=15
+
+// Turrets
+bHardLimitTurretsInRange=True
+bLimitTurretsInRange=True
+LimitTurretsRange=10000
+LimitTurretsNum=101
+
+// WeekdayOnly
+DinoTurretDamageMultiplier=4.0
+
+// RemoveFromLootCrates
+// ExcludeItemIndices=16
+// ExcludeItemIndices=47
+// ExcludeItemIndices=48
+// ExcludeItemIndices=130
+// ExcludeItemIndices=137
+// ExcludeItemIndices=141
+// ExcludeItemIndices=248
+// ExcludeItemIndices=249
+// ExcludeItemIndices=280
+// ExcludeItemIndices=374
+// ExcludeItemIndices=421
+
+// HarvestPerResource
+HarvestResourceItemAmountClassMultipliers=(ClassName="PrimalItemConsumable_RawMeat_Fish_C",Multiplier=1.0)
+
+// EngramPoints
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=8
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=12
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=16
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=20
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=24
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=28
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=40
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=50
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=60
+OverridePlayerLevelEngramPoints=70
+OverridePlayerLevelEngramPoints=4344
+
+// UnlockEngrams_SE
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeCeiling_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeCeilingDoorGiant_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeCeilingWithDoorWay_Giant_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeCeilingWithTrapdoor_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeDoor_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeFenceFoundation_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeFloor_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeGate_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeGate_Large_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeGateway_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeGateway_Large_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeLadder_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobePillar_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeRailing_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeRamp_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeRoof_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeSlopedWall_Left_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeSlopedWall_Right_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeStairs_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeTrapdoor_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeWall_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeWallWithDoor_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeWallWithWindow_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AdobeWindow_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Boomerang_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ChainSaw_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Clay_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ClusterGrenade_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DesertClothBoots_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DesertClothGloves_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DesertClothGooglesHelmet_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DesertClothPants_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DesertClothShirt_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_FlameArrow_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Flamethrower_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_FlamethrowerAmmo_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Mirror_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_OilJar_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_OilPump_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_PreservingSalt_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Propellant_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_RocketHommingAmmo_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Saddle_Camelsaurus_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Saddle_Mantis_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Saddle_Moth_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Saddle_RockGolem_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Saddle_SpineyLizard_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Tent_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Vessel_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WaterWell_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WeaponWhip_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WindTurbine_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriFoundation_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriCeiling_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriRoof_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_LargeWall_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Ramp_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DoubleDoorframe_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DoubleDoor_Adobe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_FenceSupport_Adobe_C",LevelToAutoUnlock=78)
+
+// UnlockEngrams_AB
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_BasiliskSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ChargeBattery_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ChargeLantern_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ClimbingPick_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Fishbasket_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_GasCollector_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Glider_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_GlowStick_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HazardSuit_Boots_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HazardSuit_Chest_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HazardSuit_Gloves_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HazardSuit_Helmet_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HazardSuit_Pants_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_KarkinoSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MetalCliffPlatform_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Pliers_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_PortableRopeLadder_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_RavagerSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_RollratSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ShadowDrakeSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ShagRug_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_StoneCliffPlatform_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WoodElevator_Switch_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WoodElevator_Track_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WoodElevatorPlatform_Large_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WoodElevatorPlatform_Medium_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_WoodElevatorPlatform_Small_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ZiplineAmmo_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ZiplineMotor_C",LevelToAutoUnlock=78)
+
+// UnlockEngrams_EX
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_CryoFridge_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DinoLeash_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_EmptyCryopod_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_GachaSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_GasBagsSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_IceJumperSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekBackpack_Cannon_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekBackpack_Missiles_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekBackpack_Shield_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekCannonShell_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekRocketPod_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MekSpawner_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_OwlSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_RefinedElement_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_RefinedShards_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_SpindlesSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_StorageBox_Balloon_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TaxidermyBase_Large_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TaxidermyBase_Medium_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TaxidermyBase_Small_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TaxidermyTool_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekBridge_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGravityGrenade_C",LevelToAutoUnlock=78)
+
+// UnlockEngrams_Gen1
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_OceanPlatformMetal_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_PressurePlate_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_JumpPad_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_CherufeSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_GiantTurtleSaddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_MiningDrill_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_OceanPlatformWood_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_FishingNet_C",LevelToAutoUnlock=78)
+
+// UnlockEngrams_Gen2
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Canoe_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Milkglider_Saddle_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_LoadoutMannequin_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_AmmoBox_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Boulder_Fire_C",LevelToAutoUnlock=78)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_NetGun_Ammo_C",LevelToAutoUnlock=78)
+
+// UnlockTekgrams
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Tek_Gate_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Tek_Gate_Large_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Tek_Gategrame_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Tek_Gategrame_Large_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekATV_C",LevelToAutoUnlock=999)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekBed_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekBoots_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCatwalk_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCeiling_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCeilingWithTrapdoor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCloningChamber_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekDoor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekFenceFoundation_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekFloor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGenerator_AA_C",LevelToAutoUnlock=999)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGenerator_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGloves_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGrenade_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGrenade_US_C",LevelToAutoUnlock=999)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekHelmet_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekLadder_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekLight_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekMegalodonSaddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekMosaSaddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekPants_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekPillar_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRailing_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRamp_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekReplicator_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRexSaddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRifle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRockDrakeSaddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekRoof_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekShield_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekShieldArmor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekShirt_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSlopedWall_Left_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSlopedWall_Right_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSniper_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekStairs_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSword_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTapejaraSaddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTapejaraSaddle_SS_C",LevelToAutoUnlock=999)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTeleporter_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTransmitter_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTrapdoor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekTrough_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekUnderwaterBase_BottomEntry_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekUnderwaterBase_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekWall_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekWallWithDoor_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekWallWithWindow_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekWindow_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TurretTek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriFoundation_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriCeiling_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TriRoof_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_LargeWall_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Ramp_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DoubleDoorframe_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DoubleDoor_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_FenceSupport_Tek_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_DedicatedStorage_C",LevelToAutoUnlock=100)
+
+// UnlockTekgramsGenesis1
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_CruiseMissile_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_HoverSkiff_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekAlarm_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekGrenadeLauncher_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_ShoulderCannon_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekClaws_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSpaceWhaleSaddle_C",LevelToAutoUnlock=100)
+
+// UnlockTekgramsGenesis2
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_EggIncubator_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCropPlot_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekSecuirtyConsole_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekHoverSail_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_SpaceDolphin_Saddle_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekExosuit_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekPistol_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekCanteen_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_TekBow_C",LevelToAutoUnlock=100)
+EngramEntryAutoUnlocks=(EngramClassName="EngramEntry_Minigun_C",LevelToAutoUnlock=100)
+
+// Engrams
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Saddle_Mosa_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=77,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_BuildersHelmet_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=1,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntrySkin_BuildersHelmet_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="DG8_EngramEntry_VacuumSorter_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_DinoSkillReset_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Binoglass_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Omnicular_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Freezer_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Balanced_Freezer_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Freezer_WorkStation_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_EggCollector_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_FistersFogRemover_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SoloFarmRemote_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_DinoFarmmode_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+
+// Engrams_DinoStorageV2
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SoulTraps_DS_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SoulGun_DS_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SoulTerminal_DS_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SoulFinder_DS_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+
+// Engrams_HGStackingMod
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_HGStryderBox_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Element_HG_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_Travel_Element_HG_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+
+// Engrams_HappyFamily
+OverrideNamedEngramEntries=(EngramClassName="PacifierEngram_Family_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="WeddingRingEngram_Family_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="HourglassEngram_Family_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+
+// Engrams_SwimClearScuba
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SwimClearGoggles_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+
+// Engrams_SuperSpyglassPlus
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SSP_Remote_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SSP_SpyglassSkin_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SuperSpyglassPlus_C",EngramHidden=False,EngramPointsCost=0,EngramLevelRequirement=78,RemoveEngramPreReq=False)
+OverrideNamedEngramEntries=(EngramClassName="EngramEntry_SuperSpyglassPlus_Consumable_C",EngramHidden=True,EngramPointsCost=0,EngramLevelRequirement=999,RemoveEngramPreReq=False)
+
+// SuperSpyglassPlus
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemWeapon_SuperSpyglassPlus_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=120.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_SubstrateAbsorbent_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_AnglerGel_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false)))
+
+// DinoSkillReset
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemConsumable_DinoSkillReset_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemConsumableRespecSoup_C",BaseResourceRequirement=1.0,bCraftingRequireExactResourceType=false)))
+
+// BuildersHelmetSkin
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemSkin_BuildersHelmet_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemSkin_BuildersHelmet_C",BaseResourceRequirement=1.0,bCraftingRequireExactResourceType=false)))
+
+// Freezer
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_Freezer_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1200.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false)))
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_Balanced_Freezer_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1200.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false)))
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_Freezer_WorkStation_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=120.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false)))
+
+// EggCollector
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_EggCollector_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1200.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false)))
+
+// DinoStorageV2
+ConfigOverrideItemCraftingCosts=(ItemClassString="SoulTerminal_DS_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1200.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false)))
+ConfigOverrideItemCraftingCosts=(ItemClassString="SoulFinder_DS_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=120.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false)))
+
+// HGStackingMod
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_HGStryderBox_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1200.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=100.0,bCraftingRequireExactResourceType=false)))
+
+// HappyFamily_Pacifier
+ConfigOverrideItemCraftingCosts=(ItemClassString="PacifierItem_Family_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemConsumableRespecSoup_C",BaseResourceRequirement=5.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemConsumable_BeerJar_C",BaseResourceRequirement=5.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemConsumable_BloodPack_C",BaseResourceRequirement=1.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_ApexDrop_Megalania_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Hair_C",BaseResourceRequirement=30.0,bCraftingRequireExactResourceType=false)))
+
+// HappyFamily_Ring
+ConfigOverrideItemCraftingCosts=(ItemClassString="WeddingRingItem_Family_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=100,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=100,bCraftingRequireExactResourceType=false)))
+
+// SwimClearScuba
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemArmor_SwimClearGoggles_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemArmor_ScubaHelmet_Goggles_C",BaseResourceRequirement=10,bCraftingRequireExactResourceType=false)))
+
+// SoloFarmMod
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItem_SoloFarmRemote_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=120.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=10.0,bCraftingRequireExactResourceType=false)))
+
+// FogRemover
+ConfigOverrideItemCraftingCosts=(ItemClassString="PrimalItemStructure_FistersFogRemover_C",BaseCraftingResourceRequirements=((ResourceItemTypeString="PrimalItemResource_MetalIngot_C",BaseResourceRequirement=1000.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Polymer_C",BaseResourceRequirement=1000.0,bCraftingRequireExactResourceType=false),(ResourceItemTypeString="PrimalItemResource_Crystal_C",BaseResourceRequirement=1000.0,bCraftingRequireExactResourceType=true),(ResourceItemTypeString="PrimalItemResource_Electronics_C",BaseResourceRequirement=1000.0,bCraftingRequireExactResourceType=false)))
+
+// BossHP
+DinoClassResistanceMultipliers=(ClassName="SpiderL_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="SpiderL_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="SpiderL_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Gorilla_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Gorilla_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Gorilla_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Easy_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Medium_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Hard_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Easy_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Medium_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Dragon_Character_BP_Boss_Hard_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Easy_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Medium_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Manticore_Character_BP_Hard_Ragnarok_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Rockwell_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Rockwell_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassResistanceMultipliers=(ClassName="Rockwell_Character_BP_Hard_C",Multiplier=0.5)
+
+// BossDMG
+DinoClassDamageMultipliers=(ClassName="SpiderL_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="SpiderL_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="SpiderL_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Gorilla_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Gorilla_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Gorilla_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Easy_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Medium_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Hard_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Hard_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Easy_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Medium_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Dragon_Character_BP_Boss_Hard_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Easy_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Medium_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Manticore_Character_BP_Hard_Ragnarok_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Rockwell_Character_BP_Easy_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Rockwell_Character_BP_Medium_C",Multiplier=0.5)
+DinoClassDamageMultipliers=(ClassName="Rockwell_Character_BP_Hard_C",Multiplier=0.5)
+
+// BossLoot_Spider
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_Easy_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=30.0,MaxQuantity=30.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=84.0,MaxQuantity=84.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=222.0,MaxQuantity=222.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// BossLoot_Gorilla
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_Easy_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=60.0,MaxQuantity=60.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=165.0,MaxQuantity=165.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=330.0,MaxQuantity=330.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// BossLoot_Dragon
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossDragon_Easy_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=120.0,MaxQuantity=120.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Dragon_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossDragon_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=330.0,MaxQuantity=330.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Dragon_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossDragon_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=660.0,MaxQuantity=660.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Dragon_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// BossLoot_Manticore
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossManticore_Easy_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=75.0,MaxQuantity=75.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Manticore_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossManticore_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=270.0,MaxQuantity=270.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Manticore_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossManticore_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=570.0,MaxQuantity=570.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Manticore_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// BossLoot_SpiderCenter
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_TheCenter_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=30.0,MaxQuantity=30.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_TheCenter_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=84.0,MaxQuantity=84.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossSpider_TheCenter_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=222.0,MaxQuantity=222.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Broodmother_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// BossLoot_GorillaCenter
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_TheCenter_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=60.0,MaxQuantity=60.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Gamma_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_TheCenter_Medium_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=165.0,MaxQuantity=165.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Beta_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+ConfigOverrideSupplyCrateItems=(SupplyCrateClassString="DinoDropInventoryComponent_BossGorilla_TheCenter_Hard_C",MinItemSets=2,MaxItemSets=2,NumItemSetsPower=1.0,bSetsRandomWithoutReplacement=true,ItemSets=((MinNumItems=2,MaxNumItems=2,NumItemsPower=1.0,SetWeight=1.0,bItemsRandomWithoutReplacement=true,ItemEntries=((EntryWeight=1.0,ItemClassStrings=("PrimalItemResource_Element_C"),ItemsWeights=(1.0),MinQuantity=330.0,MaxQuantity=330.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0),(EntryWeight=1.0,ItemClassStrings=("PrimalItemTrophy_Gorilla_Alpha_C"),ItemsWeights=(1.0),MinQuantity=1.0,MaxQuantity=1.0,MinQuality=1.0,MaxQuality=1.0,bForceBlueprint=false,ChanceToBeBlueprintOverride=0.0)))))
+
+// Stacking
+ConfigOverrideItemMaxQuantity=(ItemClassString="PrimalItemAmmo_RefinedTranqDart_C",Quantity=(MaxItemQuantity=500,bIgnoreMultiplier=True))
+</pre>
+
+
+</div>

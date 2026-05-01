@@ -1,0 +1,196 @@
+---
+layout: base.njk
+pageTitle: "GUS.ini"
+headerImage: "slider-arksanity-gus.jpg"
+showSettingsNav: true
+permalink: /settings/gus-ini/
+lastUpdated: "24.09.21"
+metaDescription: "GameUserSettings.ini — the heartbeat configuration of Arksanity. Rates, taming speeds, and every setting that defined the grind."
+---
+
+<div class="ark-content">
+
+  <h2>GameUserSettings.ini</h2>
+
+<p>Content of GameUserSettings.ini config (minor redaction) with comments.</p>
+
+<pre>[ServerSettings]
+
+// ServerConfig
+AdminLogging=True
+AutoSavePeriodMinutes=15.0
+ServerAdminPassword=
+ServerPassword=
+RCONEnabled=True
+RCONPort=
+RCONServerGameLogBuffer=600
+KickIdlePlayersPeriod=14400
+ListenServerTetherDistanceMultiplier=1.0
+
+// GameplayConfig
+RandomSupplyCratePoints=False
+AllowCrateSpawnsOnTopOfStructures=True
+UseOptimizedHarvestingHealth=True
+AllowAnyoneBabyImprintCuddle=True
+ClampResourceHarvestDamage=False
+ForceAllStructureLocking=True
+AllowFlyingStaminaRecovery=True
+PreventOfflinePvP=False
+AllowHideDamageSourceFromLogs=True
+EnableExtraStructurePreventionVolumes=False
+
+// GameplayMultiplier
+StructurePreventResourceRadiusMultiplier=1.5
+RaidDinoCharacterFoodDrainMultiplier=1.0
+PerPlatformMaxStructuresMultiplier=1.0
+ResourcesRespawnPeriodMultiplier=1.5
+DifficultyOffset=1.0
+OverrideOfficialDifficulty=5.0
+
+// WeekdayOnly
+StructureResistanceMultiplier=1.0
+
+// DayNightWeather
+DayTimeSpeedScale=0.4140438
+NightTimeSpeedScale=0.929781
+DisableWeatherFog=True
+
+// PlayerConfig
+AllowThirdPersonPlayer=True
+ShowMapPlayerLocation=True
+ServerCrosshair=True
+AllowHitMarkers=True
+EnablePvPGamma=True
+PreventSpawnAnimations=True
+ShowFloatingDamageText=True
+AlwaysNotifyPlayerLeft=True
+AlwaysNotifyPlayerJoined=True
+TribeLogDestroyedEnemyStructures=True
+TribeNameChangeCooldown=60
+
+// PlayerMultiplier
+OxygenSwimSpeedStatMultiplier=2.5
+PlayerCharacterWaterDrainMultiplier=0.8
+PlayerCharacterFoodDrainMultiplier=0.8
+
+// ServerLimits
+MaxTamedDinos=13370
+MaxPersonalTamedDinos=5000
+TheMaxStructuresInRange=10500
+PersonalTamedDinosSaddleStructureCost=0
+AllowRaidDinoFeeding=True
+
+// ClusterTransfer
+PreventDownloadSurvivors=False
+PreventDownloadItems=False
+PreventDownloadDinos=False
+PreventUploadSurvivors=False
+PreventUploadItems=False
+PreventUploadDinos=False
+CrossARKAllowForeignDinoDownloads=True
+
+// GeneralMultiplier
+XPMultiplier=10
+TamingSpeedMultiplier=10
+HarvestAmountMultiplier=10
+DinoCountMultiplier=1.1337
+
+// DecayDestroy
+FastDecayUnsnappedCoreStructures=False
+DisableDinoDecayPvE=True
+PvPDinoDecay=False
+PvPStructureDecay=False
+OnlyDecayUnsnappedCoreStructures=False
+OnlyAutoDestroyCoreStructures=True
+DestroyUnconnectedWaterPipes=True
+PvEDinoDecayPeriodMultiplier=1.0
+PvEStructureDecayPeriodMultiplier=2.0
+AutoDestroyOldStructuresMultiplier=2.0
+
+// Obelisk
+TributeItemExpirationSeconds=31536000
+TributeDinoExpirationSeconds=31536000
+TributeCharacterExpirationSeconds=31536000
+MaxTributeDinos=200
+MaxTributeItems=100
+
+// Homestead
+PlatformSaddleBuildAreaBoundsMultiplier=1.0
+StructurePickupTimeAfterPlacement=90.0
+StructurePickupHoldDuration=0
+AllowIntegratedSPlusStructures=True
+ItemStackSizeMultiplier=1.0
+
+
+
+// SETTINGS FOR MODS
+[Builders Helmet]
+FastBuildUsingShift=True
+TimeToPickUp=3600
+NoCollision=True
+MaxWeight=5000
+FreeFloors=True
+PreventPickUpDamagedPickupable=True
+
+[HappyFamily]
+NoStayBaby=False
+NoCarryBaby=False
+NoAutoImprint=False
+
+[SwimClear]
+MaskMode=2.0
+EnableOverlay=0
+EnableBlueTint=False
+DisableTekSkin=True
+
+[ItemSearch]
+SearchRadius=20000
+AllowPull=True
+
+[BuildersImprovements]
+NumberOfStructures=8
+PreventFreeFloors=0
+
+[BossArenaTweaker]
+MaxDragWeight=552
+AllowAllDinos=True
+AllowFlyers=False
+MaxDinoTeleports=20
+MaxPlayerTeleports=10
+
+[SFM]
+DisableExtraWeightReduction=True
+AnkyAndDoediNormalAttack=True
+
+[DinoStorage2]
+UnlockHairAndEmotes=True
+TerminalSlots=300
+TerminalTribeLimit=100
+SoulTerminalWeight=100
+VaultTerminal=True
+TrappingTribeLogs=True
+EnableAllGeneration=True
+EnableFertEggCollection=True
+EnableFruitSeeding=True
+EnableIncubation=True
+EnablePoopConversion=True
+ExcludeBoss=True
+ExcludeCorrupted=True
+ExcludeEnragedGiga=True
+ExcludeRaid=True
+LockImprinter=True
+TrapHurtTime=1
+TrapTamedTime=1
+UseCryoSickness=True
+UseCryoNerf=True
+NoBossArenaTrap=True
+SoulTrapStackSize=5000
+SoulMaxWeight=10
+SicknessFromBase=50
+IncubationMultiplier=1
+FinderRange=200.0
+DisableAutoConvertClass=True
+</pre>
+
+
+</div>
