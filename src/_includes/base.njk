@@ -34,7 +34,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
+  {#- ?v= = the time of the build (src/_data/build.js): a new address after every build #}
+  <link rel="stylesheet" href="/css/style.css?v={{ build.cacheBust }}">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7KEGSH1ZR1"></script>
@@ -310,7 +311,7 @@
     <div class="ark-panel__corner ark-panel__corner--br"></div>
   </div>
 
-  <script src="/js/arksanity.js" defer></script>
+  <script src="/js/arksanity.js?v={{ build.cacheBust }}" defer></script>
 
 </body>
 </html>
