@@ -8,7 +8,8 @@
     "build:11ty": "eleventy",
     "watch:11ty": "eleventy --serve",
     "start": "concurrently \"npm run watch:css\" \"npm run watch:11ty\"",
-    "build": "npm run build:css && npm run build:11ty"
+    "build": "npm run build:css && npm run build:11ty",
+    "deploy": "npm run build && ./deploy.sh _site"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",

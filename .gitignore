@@ -1,6 +1,8 @@
 node_modules/
 _site/
 .env
+.env.domeneshop
+.deploy.lock
 .claude/
 .vscode/
 _gui/
