@@ -50,6 +50,16 @@ Shows every upload + remove that would happen, without touching the server. Use
 this whenever you're nervous, especially on a new project before the very first
 real deploy.
 
+These do the same, so a preview never turns into a real deploy because of how
+you asked for it:
+
+- `./deploy.sh _site --dry-run`
+- `npm run deploy --dry-run` or `npm run deploy -- --dry-run` (builds first)
+- `DRY_RUN` with any other value than `0`, for example `DRY_RUN=true`
+
+The first line of the output says `DRY-RUN` or `DEPLOY`. An option the script
+doesn't know, or a second folder, stops it before anything is uploaded.
+
 ### Additive upload without lftp (`npm run deploy:batch`)
 
 lftp needs a real terminal. In a shell without one (Claude Code's, for one) it
@@ -362,6 +372,7 @@ In order of preference:
 | `… folder(s) deep — that looks like an account root` | `DEPLOY_REMOTE` is missing the site folder. See [Target checks](#target-checks). |
 | `index.html missing — refusing to deploy` | The build did not produce `_site/index.html`. Inspect the build output before retrying. |
 | `another deploy is already running` | (Linux/WSL only, where `flock` exists.) Another deploy holds the lock on `.deploy.lock`. The lock dies with that process, so a leftover `.deploy.lock` file on its own never blocks a deploy. |
+| `unknown option '…'`, `got two folders` | A typo in the command, for example `--dryrun`. Nothing was deployed. The only option is `--dry-run`. |
 | `DEPLOY_HOST not set in .env` | Running outside the project root, or `.env` is missing. |
 | Files uploaded but missing on the live site | `DEPLOY_REMOTE` pointing at a non-public subfolder. |
 | A hand-uploaded file vanished after a deploy | It isn't on the `EXCLUDES` list, or its parent folder doesn't exist in `_site/`. See [Remote-only files](#remote-only-files-excludes). |
