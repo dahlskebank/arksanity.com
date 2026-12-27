@@ -43,8 +43,10 @@ ErrorDocument 403 /403.html
 <IfModule mod_expires.c>
   ExpiresActive On
 
-  # HTML — short cache (content changes on rebuild)
-  ExpiresByType text/html "access plus 1 hour"
+  # HTML — ask again every time. A page that is kept hides a deploy for that long,
+  # and if the host sends it cut off right after an upload, it stays cut that long.
+  # Asking is cheap: an unchanged page is answered with a short "304, keep yours".
+  ExpiresByType text/html "access plus 0 seconds"
 
   # CSS & JS — moderate cache
   ExpiresByType text/css "access plus 1 month"
