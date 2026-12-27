@@ -8,8 +8,11 @@
     "build:11ty": "eleventy",
     "watch:11ty": "eleventy --serve",
     "start": "concurrently \"npm run watch:css\" \"npm run watch:11ty\"",
-    "build": "npm run build:css && npm run build:11ty",
-    "deploy": "npm run build && ./deploy.sh _site"
+    "clean": "node scripts/clean.js",
+    "build": "npm run clean && npm run build:css && npm run build:11ty",
+    "check:feeds": "node scripts/check-feeds.js",
+    "deploy": "npm run build && npm run check:feeds && ./deploy.sh _site",
+    "deploy:batch": "npm run check:feeds && node scripts/deploy-batch.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",

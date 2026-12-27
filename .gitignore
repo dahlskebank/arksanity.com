@@ -1,8 +1,19 @@
 node_modules/
 _site/
 .env
-.env.domeneshop
+.env.*
+!.env.example
+.htpasswd*
 .deploy.lock
+
+# Deploy batch and logs (they belong in _temp/deploy/)
+deploy.batch
+*.log
+
+# Scratch files: everything in _temp/ except its README
+/_temp/*
+!/_temp/README.md
+
 .claude/
 .vscode/
 _gui/

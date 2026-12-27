@@ -42,7 +42,9 @@ DISCORD_BOT_TOKEN=your_bot_token_here
 DISCORD_CHANNEL_ID=your_channel_id_here
 ```
 
-If `DISCORD_BOT_TOKEN` is missing or unset, the build still succeeds — the news section just stays empty.
+If `DISCORD_BOT_TOKEN` is missing or unset, the build still succeeds — the news section just stays empty. `npm run deploy` refuses to publish such a build.
+
+Images in the news posts are downloaded to `_site/assets/news/` during the build, because Discord's own image links expire after about 24 hours.
 
 ## Project structure
 
@@ -53,12 +55,17 @@ src/
   css/           Source stylesheet (compiled by PostCSS)
   js/            Front-end JavaScript
   settings/      ARK config docs (Game.ini, GameUserSettings.ini, command-line)
+  assets/        Static images, video, favicons
   *.njk          Page templates
-assets/          Static images, video, favicons
+scripts/         Clean, deploy checks and upload batch
+docs/            Deploy guide
+deploy.sh        Uploads _site/ over SFTP
 .htaccess        Apache rewrite rules / error pages
 ```
 
 ## Hosting
+
+`npm run deploy` builds the site and uploads it over SFTP; see [docs/deploy.md](docs/deploy.md).
 
 The built `_site/` directory deploys to any static host. The included `.htaccess` is Apache-specific (used in production) — strip or replace it for nginx, Netlify, Cloudflare Pages, etc.
 

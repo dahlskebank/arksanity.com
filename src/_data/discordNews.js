@@ -1,8 +1,67 @@
 // Fetches messages from a Discord channel at build time via Discord REST API v10.
 // Requires DISCORD_BOT_TOKEN and DISCORD_CHANNEL_ID in .env
 
+const fs = require("fs");
+const path = require("path");
+
 const DISCORD_API = "https://discord.com/api/v10";
 const LIMIT = 100;
+
+// Where downloaded news images end up. Written straight into the build output:
+// a passthrough copy could run before the download is finished.
+const IMAGE_DIR = path.join(__dirname, "..", "..", "_site", "assets", "news");
+const IMAGE_URL = "/assets/news";
+
+// Only these types are saved. SVG is left out on purpose: it can contain
+// scripts, and here it would be served from our own domain.
+const IMAGE_TYPES = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/gif": "gif",
+  "image/webp": "webp",
+  "image/avif": "avif",
+};
+
+// Matches a file uploaded to Discord and captures the attachment's own id.
+const ATTACHMENT_URL = /^https:\/\/(?:cdn|media)\.discordapp\.(?:com|net)\/(?:ephemeral-)?attachments\/\d+\/(\d+)\//;
+
+// Discord signs its attachment links, and they stop working after about 24 hours.
+// A static page is online for much longer than that, so the build downloads the
+// image and the page links to our own copy. Any other URL is returned as it is.
+//
+// If a download fails, the Discord link is kept so local work can go on.
+// scripts/check-feeds.js then refuses to let that build be deployed.
+async function localImage(url) {
+  const match = ATTACHMENT_URL.exec(url || "");
+  if (!match) return url;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const type = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    const ext = IMAGE_TYPES[type];
+    if (!ext) throw new Error(`unsupported type "${type}"`);
+
+    // The id never changes and is never reused, so the file is safe to cache for long.
+    const fileName = `${match[1]}.${ext}`;
+    fs.mkdirSync(IMAGE_DIR, { recursive: true });
+    fs.writeFileSync(path.join(IMAGE_DIR, fileName), Buffer.from(await res.arrayBuffer()));
+    return `${IMAGE_URL}/${fileName}`;
+  } catch (err) {
+    console.error(`[discordNews] Image ${match[1]} not downloaded: ${err.message}`);
+    return url;
+  }
+}
+
+// Turns characters with a meaning in HTML into plain text. Everything a Discord
+// user can write themselves must go through this, their display name included.
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 function formatTime(iso) {
   const d = new Date(iso);
@@ -69,10 +128,7 @@ function processContent(content, mentions) {
   if (!content) return "";
 
   // 1. Escape HTML entities (prevents XSS)
-  let out = content
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  let out = escapeHtml(content);
 
   // 2. Parse Discord markdown
   out = parseMarkdown(out);
@@ -80,7 +136,9 @@ function processContent(content, mentions) {
   // 3. Styled @mention spans (mentions are now &lt;@id&gt; after escaping)
   for (const user of mentions || []) {
     const re = new RegExp(`&lt;@!?${user.id}&gt;`, "g");
-    out = out.replace(re, `<span class="discord-mention">@${user.global_name || user.username}</span>`);
+    const name = escapeHtml(user.global_name || user.username);
+    // A function as replacement: in a plain string, "$&" in a name has a special meaning.
+    out = out.replace(re, () => `<span class="discord-mention">@${name}</span>`);
   }
 
   // 4. Newlines → <br>
@@ -152,19 +210,21 @@ module.exports = async function () {
       formatDateLabel(prev.timestamp) === dateLabel;
 
     // Image attachments
-    const images = (msg.attachments || [])
-      .filter((a) => a.content_type && a.content_type.startsWith("image/"))
-      .map((a) => a.url);
+    const images = await Promise.all(
+      (msg.attachments || [])
+        .filter((a) => a.content_type && a.content_type.startsWith("image/"))
+        .map((a) => localImage(a.url))
+    );
 
     // All embed types
-    const embeds = (msg.embeds || []).map((e) => ({
+    const embeds = await Promise.all((msg.embeds || []).map(async (e) => ({
       color: e.color ? `#${e.color.toString(16).padStart(6, "0")}` : "#1a4a6b",
       provider: e.provider?.name || null,
       title: e.title || null,
       url: e.url || null,
       description: e.description || null,
-      thumbnail: e.thumbnail?.url || e.image?.url || null,
-    }));
+      thumbnail: await localImage(e.thumbnail?.url || e.image?.url || null),
+    })));
 
     // Reactions
     const reactions = (msg.reactions || []).map((r) => ({
