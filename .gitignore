@@ -7,7 +7,7 @@ _site/
 .deploy.lock
 
 # Deploy batch and logs (they belong in _temp/deploy/)
-deploy.batch
+*.batch
 *.log
 
 # Scratch files: everything in _temp/ except its README

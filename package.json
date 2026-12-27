@@ -12,7 +12,8 @@
     "build": "npm run clean && npm run build:css && npm run build:11ty",
     "check:feeds": "node scripts/check-feeds.js",
     "deploy": "npm run build && npm run check:feeds && ./deploy.sh _site",
-    "deploy:batch": "npm run check:feeds && node scripts/deploy-batch.mjs"
+    "deploy:batch": "npm run check:feeds && node scripts/deploy-batch.mjs",
+    "check:upload": "node scripts/check-upload.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",
